@@ -1,60 +1,331 @@
-\<!doctype html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · Smok Game</title>
+  <link rel="stylesheet" href="assets/css/app.css">
 
-\<html lang="es"> \<head>   \<meta charset="utf-8">   \<meta name="viewport" content="width=device-width, initial-scale=1">   \<title>Iniciar sesión · Smok Game\</title>   \<link rel="stylesheet" href="assets/css/app.css">
+  <style>
+    /* EDICIÓN NAVIDEÑA: solo estilos de login; no modifica login.js ni Supabase */
+    * { box-sizing: border-box; }
 
-&#x20; \<style>     /\* SMOK GAME - EDICIÓN NAVIDEÑA \*/     body.login-body {       min-height: 100vh;       position: relative;       overflow-x: hidden;       display: flex;       align-items: center;       justify-content: center;       padding: 30px 16px;       background:         radial-gradient(ellipse at 50% 45%, rgba(0, 105, 42, .28), transparent 55%),         linear-gradient(145deg, #020906, #061b0e 55%, #020806);       background-attachment: fixed;     }      /\* Nieve decorativa \*/     body.login-body::before {       content: "";       position: fixed;       inset: 0;       pointer-events: none;       z-index: 0;       opacity: .55;       background-image:         radial-gradient(2px 2px at 10% 20%, #fff 98%, transparent),         radial-gradient(3px 3px at 30% 70%, #fff 98%, transparent),         radial-gradient(2px 2px at 65% 30%, #fff 98%, transparent),         radial-gradient(3px 3px at 85% 65%, #fff 98%, transparent),         radial-gradient(2px 2px at 50% 85%, #fff 98%, transparent),         radial-gradient(2px 2px at 90% 15%, #fff 98%, transparent);       background-size: 230px 230px;     }      /\* Luces navideñas superiores \*/     body.login-body::after {       content: "✦";       position: fixed;       top: 12px;       left: 50%;       transform: translateX(-50%);       width: 100%;       text-align: center;       color: #e8bd58;       font-size: 28px;       letter-spacing: 32px;       text-shadow:         0 0 8px #ffd76a,         0 0 18px #e8bd58;       pointer-events: none;       z-index: 0;     }      .login-card {       position: relative;       z-index: 1;       width: min(100%, 380px);       padding: 34px 32px;       border: 1px solid #487d32;       border-radius: 24px;       background:         linear-gradient(145deg, rgba(13, 25, 17, .98), rgba(5, 13, 9, .98));       box-shadow:         0 0 25px rgba(91, 255, 36, .13),         0 0 55px rgba(0, 120, 40, .12),         inset 0 1px 0 rgba(255,255,255,.06);       text-align: center;     }      /\* Borde luminoso \*/     .login-card::before {       content: "";       position: absolute;       inset: -2px;       border-radius: 25px;       border: 1px solid rgba(190, 255, 53, .35);       pointer-events: none;     }      /\* Lazo navideño \*/     .login-card::after {       content: "🎀";       position: absolute;       top: -24px;       left: 50%;       transform: translateX(-50%);       font-size: 37px;       filter: drop-shadow(0 0 8px rgba(255, 50, 50, .4));     }      .login-logo {       width: 130px;       height: 130px;       object-fit: contain;       border-radius: 18px;       margin: 0 auto 15px;       filter: drop-shadow(0 0 12px rgba(125, 255, 30, .18));     }      .login-card .eyebrow {       color: #b7ff35;       font-weight: 800;       letter-spacing: 3px;       font-size: 11px;       margin-bottom: 8px;     }      .login-card h1 {       color: #f5f8f1;       font-size: 27px;       margin: 8px 0 27px;       text-shadow: 0 0 15px rgba(255,255,255,.08);     }      .login-card form {       text-align: left;     }      .login-card label {       display: block;       color: #b7c7b9;       font-size: 12px;       margin: 14px 0 7px;     }      .login-card input {       width: 100%;       box-sizing: border-box;       min-height: 47px;       padding: 12px 14px;       color: #fff;       background: #07120b;       border: 1px solid #35513b;       border-radius: 12px;       outline: none;       transition: .2s ease;     }      .login-card input\:focus {       border-color: #b7ff35;       box-shadow: 0 0 0 2px rgba(183, 255, 53, .13);     }      .login-card .primary-btn {       width: 100%;       min-height: 48px;       margin-top: 25px;       border: none;       border-radius: 12px;       color: #071006;       font-weight: 800;       background: linear-gradient(110deg, #b7ff35, #79df28);       box-shadow: 0 0 20px rgba(137, 255, 38, .2);       cursor: pointer;       transition: .2s ease;     }      .login-card .primary-btn\:hover {       transform: translateY(-2px);       box-shadow: 0 0 25px rgba(137, 255, 38, .35);     }      .login-card .muted {       color: #9aaa9c;       margin-top: 16px;     }      .login-card .error {       color: #ff7777;     }      @media (max-width: 480px) {       .login-card {         padding: 30px 23px;       }        .login-logo {         width: 115px;         height: 115px;       }     }   \</style>
+    body.login-body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 36px 16px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+      overflow-x: hidden;
+      color: #f5f8f1;
+      background:
+        radial-gradient(ellipse at 50% 52%, rgba(0,115,47,.30), transparent 43%),
+        radial-gradient(ellipse at 50% 100%, rgba(10,70,31,.30), transparent 45%),
+        linear-gradient(180deg, #031009 0%, #061b0e 55%, #020806 100%);
+    }
 
-\</head>
+    /* Nieve decorativa, sin caracteres tipográficos */
+    body.login-body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .55;
+      background-image:
+        radial-gradient(2px 2px at 8% 18%, #fff 98%, transparent),
+        radial-gradient(3px 3px at 18% 73%, #eaf7ff 98%, transparent),
+        radial-gradient(2px 2px at 32% 39%, #fff 98%, transparent),
+        radial-gradient(2px 2px at 48% 14%, #fff 98%, transparent),
+        radial-gradient(3px 3px at 67% 67%, #eaf7ff 98%, transparent),
+        radial-gradient(2px 2px at 82% 28%, #fff 98%, transparent),
+        radial-gradient(3px 3px at 94% 78%, #fff 98%, transparent);
+      background-size: 270px 240px;
+    }
 
-\<body class="login-body">
+    /* Guirnalda superior y bombillas */
+    .christmas-garland {
+      position: fixed;
+      z-index: 0;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 88px;
+      pointer-events: none;
+      border-top: 5px solid #153c20;
+      border-radius: 0 0 50% 50%;
+      filter: drop-shadow(0 3px 8px rgba(0,0,0,.7));
+    }
+    .christmas-garland::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -5px;
+      height: 16px;
+      background: repeating-linear-gradient(105deg,
+        transparent 0 24px, #174b25 25px 31px, transparent 32px 48px);
+      border-bottom: 2px solid #285b2d;
+    }
+    .lights {
+      position: absolute;
+      top: 15px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-evenly;
+    }
+    .lights span {
+      width: 10px;
+      height: 15px;
+      border-radius: 50% 50% 45% 45%;
+      background: #ffd76a;
+      box-shadow: 0 0 8px 3px rgba(255,198,67,.65), 0 0 22px rgba(255,198,67,.35);
+    }
+    .lights span:nth-child(3n) {
+      background: #f0443e;
+      box-shadow: 0 0 8px 3px rgba(240,68,62,.55), 0 0 22px rgba(240,68,62,.3);
+    }
+    .lights span:nth-child(3n + 1) {
+      background: #a9ff4b;
+      box-shadow: 0 0 8px 3px rgba(169,255,75,.55), 0 0 22px rgba(169,255,75,.3);
+    }
 
-&#x20; \<main class="login-card">
+    .login-card {
+      width: min(100%, 400px);
+      position: relative;
+      z-index: 1;
+      margin: 34px auto;
+      padding: 38px 32px 32px;
+      text-align: center;
+      border: 1px solid rgba(183,255,53,.72);
+      border-radius: 25px;
+      background: linear-gradient(145deg, rgba(8,25,15,.97), rgba(3,12,8,.98));
+      box-shadow:
+        0 0 0 1px rgba(229,57,53,.18),
+        0 0 28px rgba(91,255,36,.18),
+        0 0 65px rgba(0,120,40,.20),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 18px;
+      right: 18px;
+      height: 7px;
+      border-radius: 0 0 12px 12px;
+      background: linear-gradient(90deg, #1b5427, #b7ff35, #e53935, #b7ff35, #1b5427);
+      box-shadow: 0 0 15px rgba(183,255,53,.35);
+    }
+    .login-card::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      left: 12%;
+      width: 76%;
+      height: 3px;
+      border-radius: 50%;
+      background: #e53935;
+      box-shadow: 0 0 12px #e53935, 0 0 24px rgba(229,57,53,.5);
+    }
 
-```
-<img
-  class="login-logo"
-  src="assets/smok-game-neon.jpg"
-  alt="Smok Game"
->
+    .login-logo {
+      display: block;
+      width: 126px;
+      height: 126px;
+      object-fit: contain;
+      margin: 0 auto 17px;
+      border-radius: 18px;
+      filter: drop-shadow(0 0 13px rgba(143,255,43,.28));
+    }
+    .login-card .eyebrow {
+      margin: 0 0 8px;
+      color: #b7ff35;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+    .login-card h1 {
+      margin: 0 0 27px;
+      color: #f7faf4;
+      font-size: 29px;
+      text-shadow: 0 0 18px rgba(255,255,255,.10);
+    }
+    .login-card form { text-align: left; }
+    .login-card label {
+      display: block;
+      margin: 15px 0 7px;
+      color: #c2d0c4;
+      font-size: 12px;
+    }
+    .login-card input {
+      display: block;
+      width: 100%;
+      min-height: 49px;
+      padding: 12px 14px;
+      color: #fff;
+      background: rgba(1,10,6,.88);
+      border: 1px solid #45614a;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .login-card input:focus {
+      border-color: #b7ff35;
+      box-shadow: 0 0 0 3px rgba(183,255,53,.13), 0 0 16px rgba(183,255,53,.12);
+    }
+    .login-card .primary-btn {
+      width: 100%;
+      min-height: 51px;
+      margin-top: 25px;
+      border: 0;
+      border-radius: 12px;
+      color: #071006;
+      font-weight: 800;
+      background: linear-gradient(110deg, #b7ff35, #7ee52a);
+      box-shadow: 0 0 18px rgba(137,255,38,.25);
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .login-card .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 26px rgba(137,255,38,.4);
+    }
+    .login-card .muted {
+      margin: 17px 0 0;
+      color: #aab9ac;
+    }
+    .login-card .error {
+      color: #ff7777;
+      min-height: 0;
+    }
 
-<p class="eyebrow">SISTEMA DE GESTIÓN</p>
-<h1>Iniciar sesión</h1>
+    /* Regalos y árboles hechos con CSS; no requieren imágenes adicionales */
+    .christmas-scene {
+      position: fixed;
+      z-index: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 125px;
+      pointer-events: none;
+      background: linear-gradient(transparent 42%, rgba(218,238,242,.06) 43%, rgba(238,248,250,.14) 100%);
+    }
+    .gift {
+      position: absolute;
+      bottom: 18px;
+      width: 48px;
+      height: 38px;
+      border-radius: 3px;
+      background: #b51f25;
+      box-shadow: 0 5px 12px #0008;
+    }
+    .gift::before {
+      content: "";
+      position: absolute;
+      left: 19px;
+      top: 0;
+      width: 9px;
+      height: 100%;
+      background: #e9bd55;
+    }
+    .gift::after {
+      content: "";
+      position: absolute;
+      left: 13px;
+      top: -10px;
+      width: 20px;
+      height: 10px;
+      border: 4px solid #e9bd55;
+      border-radius: 50% 50% 0 50%;
+      transform: rotate(-12deg);
+    }
+    .gift.left { left: max(24px, calc(50% - 390px)); }
+    .gift.right {
+      right: max(24px, calc(50% - 390px));
+      background: #176c38;
+      transform: scale(.78);
+    }
+    .tree {
+      position: absolute;
+      bottom: 12px;
+      width: 0;
+      height: 0;
+      border-left: 34px solid transparent;
+      border-right: 34px solid transparent;
+      border-bottom: 85px solid #0c4829;
+      filter: drop-shadow(0 4px 5px #0008);
+    }
+    .tree::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      top: 76px;
+      width: 8px;
+      height: 18px;
+      background: #654323;
+    }
+    .tree.left { left: 5%; }
+    .tree.right { right: 5%; transform: scale(.85); }
 
-<form id="login-form">
+    @media (max-width: 520px) {
+      body.login-body { padding: 28px 14px 110px; }
+      .login-card { padding: 34px 23px 28px; }
+      .login-logo { width: 112px; height: 112px; }
+      .christmas-garland { height: 58px; }
+      .tree { transform: scale(.65); transform-origin: bottom; }
+      .tree.right { transform: scale(.58); }
+    }
 
-  <label for="username">Usuario</label>
-  <input
-    id="username"
-    name="username"
-    autocomplete="username"
-    required
-  >
+    @media (prefers-reduced-motion: no-preference) {
+      .lights span { animation: festive-glow 2.4s ease-in-out infinite alternate; }
+      .lights span:nth-child(2n) { animation-delay: .8s; }
+      @keyframes festive-glow {
+        from { opacity: .65; }
+        to { opacity: 1; }
+      }
+    }
+  </style>
+</head>
 
-  <label for="password">Contraseña</label>
-  <input
-    id="password"
-    name="password"
-    type="password"
-    autocomplete="current-password"
-    required
-  >
+<body class="login-body">
+  <div class="christmas-garland" aria-hidden="true">
+    <div class="lights">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span>
+    </div>
+  </div>
 
-  <p id="login-error" class="error" role="alert"></p>
+  <main class="login-card">
+    <img class="login-logo" src="assets/smok-game-neon.jpg" alt="Smok Game">
+    <p class="eyebrow">SISTEMA DE GESTIÓN</p>
+    <h1>Iniciar sesión</h1>
 
-  <button class="primary-btn" type="submit">
-    Entrar
-  </button>
+    <form id="login-form">
+      <label for="username">Usuario</label>
+      <input id="username" name="username" autocomplete="username" required>
 
-</form>
+      <label for="password">Contraseña</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
 
-<p class="muted small">
-  Acceso exclusivo para personal autorizado.
-</p>
-```
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="primary-btn" type="submit">Entrar</button>
+    </form>
 
-&#x20; \</main>
+    <p class="muted small">Acceso exclusivo para personal autorizado.</p>
+  </main>
 
-&#x20; \<script type="module" src="assets/js/login.js">\</script>
+  <div class="christmas-scene" aria-hidden="true">
+    <div class="tree left"></div>
+    <div class="tree right"></div>
+    <div class="gift left"></div>
+    <div class="gift right"></div>
+  </div>
 
-\</body>
-\</html>
+  <script type="module" src="assets/js/login.js"></script>
+</body>
+</html>
