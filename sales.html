@@ -28,6 +28,93 @@
     .cash-fields{display:none}.cash-fields.show{display:block}.hidden{display:none!important}
     @media(max-width:850px){.sales-grid{grid-template-columns:1fr}.summary-panel{position:static}.sales-wrap{padding-top:20px}.panel{padding:18px}}
     @media(max-width:520px){.sales-header{height:62px}.brand{font-size:12px;gap:8px}.brand img{width:31px;height:31px}.brand small{font-size:8px}.sales-user{gap:8px;font-size:11px}.sales-user .secondary-btn{padding:9px;font-size:10px}.sales-title{align-items:flex-start}.badge{display:none}.form-grid,.product-line{grid-template-columns:1fr}.history-head{align-items:flex-start;flex-direction:column}.history-actions{width:100%}.history-search{width:100%;flex:1}.history-actions .export-btn{white-space:nowrap}.summary-total strong{font-size:26px}}
+
+    /* === SMOK GAME · TEMA NAVIDEÑO (solo presentación visual) === */
+    :root{
+      --sg-bg:#06110d; --sg-panel:#0d1b14; --sg-panel2:#13251a;
+      --sg-line:#254532; --sg-text:#f4f8f1; --sg-muted:#a7b8aa;
+      --sg-green:#b7ff35; --sg-red:#e53935; --sg-gold:#e8bd58;
+    }
+    body.sales-body{
+      background:radial-gradient(ellipse at 50% -15%,rgba(21,91,49,.34),transparent 55%),
+                 linear-gradient(180deg,#07130e 0%,#050b08 100%);
+      background-attachment:fixed;
+    }
+    body.sales-body::before{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.22;
+      background-image:
+        radial-gradient(2px 2px at 8% 18%,#fff 98%,transparent),
+        radial-gradient(2px 2px at 27% 72%,#dff7e4 98%,transparent),
+        radial-gradient(1.5px 1.5px at 53% 32%,#fff 98%,transparent),
+        radial-gradient(2px 2px at 78% 64%,#fff 98%,transparent),
+        radial-gradient(1.5px 1.5px at 91% 22%,#dff7e4 98%,transparent);
+      background-size:260px 230px;
+    }
+    .sales-header{
+      position:relative;z-index:1;overflow:hidden;
+      background:linear-gradient(100deg,#07140e,#102719 55%,#09150f);
+      border-bottom:1px solid #35633e;box-shadow:0 5px 24px #0008;
+    }
+    .sales-header::before{
+      content:"";position:absolute;left:20%;right:4%;top:0;height:15px;
+      pointer-events:none;opacity:.95;
+      background:
+        radial-gradient(circle at 5% 100%,#ffd76a 0 3px,transparent 4px),
+        radial-gradient(circle at 17% 100%,#e53935 0 4px,transparent 5px),
+        radial-gradient(circle at 29% 100%,#ffd76a 0 3px,transparent 4px),
+        radial-gradient(circle at 41% 100%,#e53935 0 4px,transparent 5px),
+        radial-gradient(circle at 53% 100%,#ffd76a 0 3px,transparent 4px),
+        radial-gradient(circle at 65% 100%,#e53935 0 4px,transparent 5px),
+        radial-gradient(circle at 77% 100%,#ffd76a 0 3px,transparent 4px),
+        radial-gradient(circle at 89% 100%,#e53935 0 4px,transparent 5px);
+      filter:drop-shadow(0 0 5px #f4c75a);
+    }
+    .brand{color:#f5f8ef}.brand small{color:#b5c9b6}
+    .sales-wrap{position:relative;z-index:1}
+    .sales-title h1{text-shadow:0 2px 18px #b7ff3522}
+    .eyebrow{color:var(--sg-green)}
+    .badge{
+      border-color:#397b43;background:linear-gradient(135deg,#102d19,#172b14);
+      box-shadow:0 0 16px #78e83a20;
+    }
+    .panel{
+      background:linear-gradient(145deg,rgba(15,31,21,.97),rgba(9,19,14,.98));
+      border-color:#28543a;box-shadow:0 12px 32px #0005,inset 0 1px 0 #ffffff08;
+    }
+    .panel h2{color:#f6f8f1}
+    .field input,.field select,.field textarea,.history-search{
+      background:#07120c;border-color:#31533d;
+    }
+    .field input:focus,.field select:focus,.field textarea:focus{
+      border-color:var(--sg-green);box-shadow:0 0 0 2px #b7ff3520,0 0 14px #b7ff3512;
+    }
+    .primary-btn{
+      background:linear-gradient(110deg,#b7ff35,#79df28);
+      box-shadow:0 5px 18px #75df2b25;
+    }
+    .secondary-btn,.export-btn{
+      background:linear-gradient(135deg,#17271c,#101b14);border-color:#356344;
+    }
+    .export-btn{color:#c7ff68;border-color:#548a3c}
+    .summary-panel{
+      border-color:#8b3430;background:linear-gradient(145deg,#201513,#101a13 75%);
+      box-shadow:0 12px 32px #0006,inset 0 0 0 1px #e5393510;
+    }
+    .summary-panel h2::before{content:"✦ ";color:var(--sg-red)}
+    .summary-total strong{color:#c6ff55}
+    .shift-total{
+      border-color:#a17a31;
+      background:linear-gradient(110deg,#142b19,#1b2412 65%,#251713);
+      box-shadow:inset 0 1px 0 #fff2;
+    }
+    .shift-total-label{color:#e9d28c}.shift-total strong{color:#c8ff5c}
+    .table-scroll{border-color:#31543d}
+    th{background:linear-gradient(90deg,#172b1e,#241817);color:#c7d5c8}
+    tbody tr:hover{background:#172a1c}
+    .status{background:#17331c;color:#c8ff65;border:1px solid #356d36}
+    .message.ok{color:#c7ff68}
+    @media(max-width:850px){.sales-header::before{left:35%;right:2%}}
+
   </style>
 </head>
 <body class="sales-body" data-page="sales">
